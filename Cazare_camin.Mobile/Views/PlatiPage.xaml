@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Cazare_camin.Mobile.ViewModels"
+             x:Class="Cazare_camin.Mobile.Views.PlatiPage"
+             Title="Plăți">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+" Command="{Binding AddPlataCommand}"/>
+    </ContentPage.ToolbarItems>
+
+    <RefreshView IsRefreshing="{Binding IsBusy}" Command="{Binding LoadPlatiCommand}">
+        <CollectionView ItemsSource="{Binding Plati}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Șterge" BackgroundColor="Red"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlatiViewModel}}, Path=DeletePlataCommand}"
+                                           CommandParameter="{Binding}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        
+                        <Frame Margin="10,5" Padding="15" CornerRadius="10" BorderColor="#E0E0E0">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PlatiViewModel}}, Path=GoToDetailCommand}"
+                                    CommandParameter="{Binding}"/>
+                            </Frame.GestureRecognizers>
+                            
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Suma, StringFormat='{0:N2} RON'}" FontSize="18" FontAttributes="Bold" TextColor="#2E7D32"/>
+                                    <Label Text="{Binding NumeStudent}" FontSize="14" TextColor="Gray"/>
+                                    <HorizontalStackLayout Spacing="15">
+                                        <Label Text="{Binding DataPlata, StringFormat='{0:dd.MM.yyyy}'}" FontSize="12" TextColor="#888"/>
+                                        <Label Text="{Binding Metoda}" FontSize="12" TextColor="#888"/>
+                                        <Label Text="{Binding Luna}" FontSize="12" TextColor="#888"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="›" FontSize="24" TextColor="Gray" VerticalOptions="Center"/>
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>

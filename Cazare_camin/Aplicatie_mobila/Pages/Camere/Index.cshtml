@@ -1,0 +1,55 @@
+﻿@page
+@model Cazare_camin.Pages.Camere.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Camere</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Camera[0].NumarCamera)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Camera[0].Etaj)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Camera[0].Capacitate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Camera[0].Camin)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Camera) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumarCamera)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Etaj)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Capacitate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Camin.NumeCamin)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.CameraId">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.CameraId">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.CameraId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

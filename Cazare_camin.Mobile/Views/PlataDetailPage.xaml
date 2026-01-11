@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Cazare_camin.Mobile.Views.PlataDetailPage"
+             Title="Plată">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            
+            <Frame BackgroundColor="#FFE0E0" BorderColor="#FF0000" Padding="10" CornerRadius="8"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}">
+                <Label Text="{Binding ErrorMessage}" TextColor="#CC0000"/>
+            </Frame>
+
+            <Label Text="Alocare" FontSize="14" TextColor="Gray"/>
+            <Picker ItemsSource="{Binding Alocari}" 
+                    SelectedItem="{Binding SelectedAlocare}"
+                    ItemDisplayBinding="{Binding NumeStudent}"/>
+
+            <Label Text="Data Plată" FontSize="14" TextColor="Gray"/>
+            <DatePicker Date="{Binding DataPlata}"/>
+
+            <Label Text="Suma (RON)" FontSize="14" TextColor="Gray"/>
+            <Entry Text="{Binding Suma}" Placeholder="Suma" Keyboard="Numeric"/>
+
+            <Label Text="Metoda Plată" FontSize="14" TextColor="Gray"/>
+            <Picker ItemsSource="{Binding MetodePlata}" SelectedItem="{Binding Metoda}"/>
+
+            <Label Text="Luna (YYYY-MM)" FontSize="14" TextColor="Gray"/>
+            <Entry Text="{Binding Luna}" Placeholder="2026-01"/>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,20,0,0">
+                <Button Grid.Column="0" Text="Anulează" Command="{Binding CancelCommand}" BackgroundColor="Gray"/>
+                <Button Grid.Column="1" Text="Salvează" Command="{Binding SaveCommand}" BackgroundColor="#512BD4" IsEnabled="{Binding IsNotBusy}"/>
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

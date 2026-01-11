@@ -1,0 +1,85 @@
+﻿@page
+@model Cazare_camin.Pages.Aplicari.IndexModel
+
+@{
+    ViewData["Title"] = "Aplicari";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Aplicări</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Data aplicare</th>
+            <th>Observatii</th>
+            <th>Status</th>
+            <th>Student</th>
+            <th>Cămin preferat</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Aplicare)
+        {
+            <tr>
+                <td>
+                    @item.DataAplicare.ToString("yyyy-MM-dd")
+                </td>
+                <td>
+                    @item.Observatii
+                </td>
+                <td>
+                    @item.Status
+                </td>
+                <td>
+                    @if (item.Student != null)
+                    {
+                        var numeComplet = $"{item.Student.Nume} {item.Student.Prenume}".Trim();
+
+                        if (!string.IsNullOrWhiteSpace(numeComplet))
+                        {
+                            @numeComplet
+                            <text> (</text>
+                            @item.Student.Facultate
+                            <text>, An </text>
+
+                            @item.Student.AnStudiu
+                
+                            <text>)</text>
+                            <text><br /></text>
+                            <small class="text-muted">@item.Student.Email</small>
+                        }
+                        else
+                        {
+                            @item.Student.Email
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-muted">—</span>
+                    }
+                </td>
+                <td>
+                    @if (item.PreferintaCamin != null)
+                    {
+                        @item.PreferintaCamin.NumeCamin
+                    }
+                    else
+                    {
+                        <span class="text-muted">—</span>
+                    }
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.AplicareId">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.AplicareId">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.AplicareId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

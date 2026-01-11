@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Cazare_camin.Mobile.ViewModels"
+             x:Class="Cazare_camin.Mobile.Views.HomePage"
+             Title="Dashboard">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center">
+            
+            <Label Text="Bine ai venit!" 
+                   FontSize="32" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center"
+                   TextColor="{StaticResource Primary}"/>
+
+            <Label Text="Panou de Administrare Cămin" 
+                   FontSize="18" 
+                   TextColor="{StaticResource Gray400}" 
+                   HorizontalOptions="Center"
+                   Margin="0,-10,0,20"/>
+
+            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,*" RowSpacing="20" ColumnSpacing="20">
+                
+                <!-- Studenți -->
+                <Frame Grid.Row="0" Grid.Column="0" HeightRequest="120" CornerRadius="15" HasShadow="True" BackgroundColor="{StaticResource Primary}">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToStudentiCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="🎓" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Studenți" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Cămine -->
+                <Frame Grid.Row="0" Grid.Column="1" HeightRequest="120" CornerRadius="15" HasShadow="True" BackgroundColor="{StaticResource Secondary}">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToCamineCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="🏢" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Cămine" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Camere -->
+                <Frame Grid.Row="1" Grid.Column="0" HeightRequest="120" CornerRadius="15" HasShadow="True" BackgroundColor="{StaticResource Secondary}">
+                     <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToCamereCommand}"/>
+                    </Frame.GestureRecognizers>
+                   <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="🚪" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Camere" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Aplicări -->
+                <Frame Grid.Row="1" Grid.Column="1" HeightRequest="120" CornerRadius="15" HasShadow="True" BackgroundColor="{StaticResource Primary}">
+                     <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToAplicariCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="📝" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Aplicări" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Alocări -->
+                <Frame Grid.Row="2" Grid.Column="0" HeightRequest="120" CornerRadius="15" HasShadow="True" BackgroundColor="{StaticResource Primary}">
+                     <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToAlocariCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="🔑" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Alocări" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Plăți -->
+                <Frame Grid.Row="2" Grid.Column="1" HeightRequest="120" CornerRadius="15" HasShadow="True" BackgroundColor="{StaticResource Secondary}">
+                     <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoToPlatiCommand}"/>
+                    </Frame.GestureRecognizers>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="💳" FontSize="40" HorizontalOptions="Center"/>
+                        <Label Text="Plăți" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="{StaticResource Gray200}" Margin="0,10"/>
+
+            <Label Text="Contul Meu" 
+                   FontSize="18" 
+                   TextColor="{StaticResource Gray400}" 
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,10"/>
+
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" Text="Login" Command="{Binding GoToLoginCommand}" BackgroundColor="{StaticResource Primary}"/>
+                <Button Grid.Column="1" Text="Register" Command="{Binding GoToRegisterCommand}" BackgroundColor="{StaticResource Secondary}"/>
+                <Button Grid.Column="2" Text="Logout" Command="{Binding LogoutCommand}" BackgroundColor="{StaticResource Gray500}"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

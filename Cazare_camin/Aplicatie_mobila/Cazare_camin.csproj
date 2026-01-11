@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Exclude Mobile and Shared projects from this project's compilation -->
+  <ItemGroup>
+    <Compile Remove="Cazare_camin.Mobile\**" />
+    <Content Remove="Cazare_camin.Mobile\**" />
+    <EmbeddedResource Remove="Cazare_camin.Mobile\**" />
+    <None Remove="Cazare_camin.Mobile\**" />
+    <Compile Remove="Cazare_camin.Shared\**" />
+    <Content Remove="Cazare_camin.Shared\**" />
+    <EmbeddedResource Remove="Cazare_camin.Shared\**" />
+    <None Remove="Cazare_camin.Shared\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.22" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.22" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Cazare_camin.Shared\Cazare_camin.Shared.csproj" />
+  </ItemGroup>
+
+</Project>
+
+

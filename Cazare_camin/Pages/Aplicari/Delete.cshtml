@@ -1,0 +1,91 @@
+﻿@page
+@model Cazare_camin.Pages.Aplicari.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Aplicare</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Aplicare.DataAplicare)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Aplicare.DataAplicare)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Aplicare.Observatii)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Aplicare.Observatii)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Aplicare.Status)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Aplicare.Status)
+        </dd>
+
+        <dt class="col-sm-2">
+            Student
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Aplicare.Student != null)
+            {
+                var numeComplet = $"{Model.Aplicare.Student.Nume} {Model.Aplicare.Student.Prenume}".Trim();
+
+                if (!string.IsNullOrWhiteSpace(numeComplet))
+                {
+                    @numeComplet
+                    <text> (</text>
+                    @Model.Aplicare.Student.Facultate
+                    <text>, An </text>
+
+                    @Model.Aplicare.Student.AnStudiu
+            
+                    <text>)</text>
+                    <text> — </text>
+                    @Model.Aplicare.Student.Email
+                }
+                else
+                {
+                    @Model.Aplicare.Student.Email
+                }
+            }
+            else
+            {
+                <span class="text-muted">Student neîncărcat</span>
+            }
+        </dd>
+
+        <dt class="col-sm-2">
+            Cămin preferat
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Aplicare.PreferintaCamin != null)
+            {
+                @Model.Aplicare.PreferintaCamin.NumeCamin
+                <text> — </text>
+                @Model.Aplicare.PreferintaCamin.Adresa
+            }
+            else
+            {
+                <span class="text-muted">Cămin neîncărcat</span>
+            }
+        </dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Aplicare.AplicareId" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-page="./Index">Back to List</a>
+    </form>
+</div>

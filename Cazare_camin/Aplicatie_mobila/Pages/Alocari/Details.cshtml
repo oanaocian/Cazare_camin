@@ -1,0 +1,96 @@
+﻿@page
+@model Cazare_camin.Pages.Alocari.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Alocare</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Data alocare</dt>
+        <dd class="col-sm-10">@Model.Alocare.DataAlocare.ToString("yyyy-MM-dd")</dd>
+
+        <dt class="col-sm-2">Data start</dt>
+        <dd class="col-sm-10">
+            @(Model.Alocare.DataStart.HasValue? Model.Alocare.DataStart.Value.ToString("yyyy-MM-dd") : "-")
+        </dd>
+
+        <dt class="col-sm-2">Data sfârșit</dt>
+        <dd class="col-sm-10">
+            @(Model.Alocare.DataSfarsit.HasValue? Model.Alocare.DataSfarsit.Value.ToString("yyyy-MM-dd") : "-")
+        </dd>
+
+        <dt class="col-sm-2">Observații admin</dt>
+        <dd class="col-sm-10">@(!string.IsNullOrWhiteSpace(Model.Alocare.ObservatiiAdmin) ? Model.Alocare.ObservatiiAdmin : "-")</dd>
+
+        <dt class="col-sm-2">Aplicare</dt>
+        <dd class="col-sm-10">
+            @if (Model.Alocare.Aplicare != null)
+            {
+                <text>#</text>
+                @Model.Alocare.Aplicare.AplicareId
+                <text> | </text>
+                @Model.Alocare.Aplicare.DataAplicare.ToString("yyyy-MM-dd")
+                <text> | </text>
+                @Model.Alocare.Aplicare.Status
+            }
+            else
+            {
+                <span class="text-muted">—</span>
+            }
+        </dd>
+
+        <dt class="col-sm-2">Student</dt>
+        <dd class="col-sm-10">
+            @if (Model.Alocare.Student != null)
+            {
+                var numeComplet = $"{Model.Alocare.Student.Nume} {Model.Alocare.Student.Prenume}".Trim();
+
+                if (!string.IsNullOrWhiteSpace(numeComplet))
+                {
+                    @numeComplet
+                    <text> (</text>
+                    @Model.Alocare.Student.Facultate
+                    <text>, An </text>
+
+                    @Model.Alocare.Student.AnStudiu
+            
+                    <text>)</text>
+                    <text> — </text>
+                    @Model.Alocare.Student.Email
+                }
+                else
+                {
+                    @Model.Alocare.Student.Email
+                }
+            }
+            else
+            {
+                <span class="text-muted">—</span>
+            }
+        </dd>
+
+        <dt class="col-sm-2">Cameră</dt>
+        <dd class="col-sm-10">
+            @if (Model.Alocare.Camera != null)
+            {
+                var camin = Model.Alocare.Camera.Camin?.NumeCamin ?? "Cămin necunoscut";
+                <text>@camin | Camera @Model.Alocare.Camera.NumarCamera | Etaj @Model.Alocare.Camera.Etaj | Cap @Model.Alocare.Camera.Capacitate</text>
+            }
+            else
+            {
+                <span class="text-muted">—</span>
+            }
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Alocare.AlocareId">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>

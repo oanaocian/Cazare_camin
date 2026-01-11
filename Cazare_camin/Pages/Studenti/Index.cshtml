@@ -1,0 +1,45 @@
+﻿@page
+@model Cazare_camin.Pages.Studenti.IndexModel
+
+@{
+    ViewData["Title"] = "Studenți";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Studenți</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nume</th>
+            <th>Prenume</th>
+            <th>Email</th>
+            <th>Facultate</th>
+            <th>An studiu</th>
+            <th>Telefon</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Student)
+        {
+            <tr>
+                <td>@item.Nume</td>
+                <td>@item.Prenume</td>
+                <td>@item.Email</td>
+                <td>@item.Facultate</td>
+                <td>@item.AnStudiu</td>
+                <td>@item.Telefon</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.StudentId">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.StudentId">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.StudentId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

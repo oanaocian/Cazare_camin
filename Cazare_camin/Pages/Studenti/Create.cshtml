@@ -1,0 +1,62 @@
+﻿@page
+@model Cazare_camin.Pages.Studenti.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Create</h1>
+
+<h4>Student</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Student.Nume" class="control-label"></label>
+                <input asp-for="Student.Nume" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Student.Nume" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Student.Prenume" class="control-label"></label>
+                <input asp-for="Student.Prenume" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Student.Prenume" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Student.Email" class="control-label"></label>
+                <input asp-for="Student.Email" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Student.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Student.Facultate" class="control-label"></label>
+                <input asp-for="Student.Facultate" class="form-control" />
+                <span asp-validation-for="Student.Facultate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Student.AnStudiu" class="control-label"></label>
+                <input asp-for="Student.AnStudiu" class="form-control" />
+                <span asp-validation-for="Student.AnStudiu" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Student.Telefon" class="control-label"></label>
+                <input asp-for="Student.Telefon" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Student.Telefon" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+

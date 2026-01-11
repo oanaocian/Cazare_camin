@@ -1,0 +1,43 @@
+﻿@page
+@model Cazare_camin.Pages.Camine.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Cămine</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Camin[0].NumeCamin)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Camin[0].Adresa)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Camin) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumeCamin)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Adresa)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.CaminId">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.CaminId">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.CaminId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

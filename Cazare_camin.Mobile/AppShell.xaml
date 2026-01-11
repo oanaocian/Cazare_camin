@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Cazare_camin.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Cazare_camin.Mobile.Views"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="#512BD4">
+
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="20" BackgroundColor="#512BD4">
+            <Label Text="🏠 Cazare Cămin" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+            <Label Text="Aplicație Mobilă" 
+                   FontSize="14" 
+                   TextColor="#E0E0E0"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <!-- Login (no flyout) -->
+    <ShellContent
+        Route="login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        FlyoutItemIsVisible="False"/>
+
+    <!-- Main tabs after login -->
+    <FlyoutItem Title="Acasă" Route="home">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePage}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Studenți" Icon="person_fill.png" Route="studenti">
+        <ShellContent ContentTemplate="{DataTemplate views:StudentiPage}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Cămine" Icon="building_fill.png" Route="camine">
+        <ShellContent ContentTemplate="{DataTemplate views:CaminePage}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Camere" Icon="door_fill.png" Route="camere">
+        <ShellContent ContentTemplate="{DataTemplate views:CamerePage}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Aplicări" Icon="doc_fill.png" Route="aplicari">
+        <ShellContent ContentTemplate="{DataTemplate views:AplicariPage}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Alocări" Icon="checkmark_circle_fill.png" Route="alocari">
+        <ShellContent ContentTemplate="{DataTemplate views:AlocariPage}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Plăți" Icon="creditcard_fill.png" Route="plati">
+        <ShellContent ContentTemplate="{DataTemplate views:PlatiPage}"/>
+    </FlyoutItem>
+
+</Shell>

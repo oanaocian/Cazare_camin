@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Cazare_camin.Mobile.Views.AlocareDetailPage"
+             Title="Alocare">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            
+            <Frame BackgroundColor="#FFE0E0" BorderColor="#FF0000" Padding="10" CornerRadius="8"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}">
+                <Label Text="{Binding ErrorMessage}" TextColor="#CC0000"/>
+            </Frame>
+
+            <Label Text="Aplicare" FontSize="14" TextColor="Gray"/>
+            <Picker ItemsSource="{Binding Aplicari}" 
+                    SelectedItem="{Binding SelectedAplicare}"
+                    ItemDisplayBinding="{Binding NumeStudent}"/>
+
+            <Label Text="Student" FontSize="14" TextColor="Gray"/>
+            <Picker ItemsSource="{Binding Studenti}" 
+                    SelectedItem="{Binding SelectedStudent}"
+                    ItemDisplayBinding="{Binding Nume}"/>
+
+            <Label Text="Cameră" FontSize="14" TextColor="Gray"/>
+            <Picker ItemsSource="{Binding Camere}" 
+                    SelectedItem="{Binding SelectedCamera}"
+                    ItemDisplayBinding="{Binding NumarCamera}"/>
+
+            <Label Text="Data Alocare" FontSize="14" TextColor="Gray"/>
+            <DatePicker Date="{Binding DataAlocare}"/>
+
+            <Label Text="Observații Admin" FontSize="14" TextColor="Gray"/>
+            <Editor Text="{Binding ObservatiiAdmin}" Placeholder="Observații (opțional)" HeightRequest="100"/>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,20,0,0">
+                <Button Grid.Column="0" Text="Anulează" Command="{Binding CancelCommand}" BackgroundColor="Gray"/>
+                <Button Grid.Column="1" Text="Salvează" Command="{Binding SaveCommand}" BackgroundColor="#512BD4" IsEnabled="{Binding IsNotBusy}"/>
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

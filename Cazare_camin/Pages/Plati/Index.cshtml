@@ -1,0 +1,58 @@
+﻿@page
+@model Cazare_camin.Pages.Plati.IndexModel
+
+@{
+    ViewData["Title"] = "Plăți";
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+}
+
+<h1>Plăți</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Sumă</th>
+            <th>Metodă</th>
+            <th>Alocare</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Plata)
+        {
+            <tr>
+                <td>@item.DataPlata.ToString("yyyy-MM-dd")</td>
+                <td>@item.Suma</td>
+                <td>@item.Metoda</td>
+                <td>
+                    @if (item.Alocare != null)
+                    {
+                        var s = item.Alocare.Student;
+                        var cam = item.Alocare.Camera;
+                        var camin = cam?.Camin;
+
+                        <text>
+                            @(s != null ? $"{s.Nume} {s.Prenume}" : "Student") |
+                            @(camin != null ? camin.NumeCamin : "Cămin") |
+                            Camera @(cam != null ? cam.NumarCamera.ToString() : "-")
+                        </text>
+                    }
+                    else
+                    {
+                        <span class="text-muted">—</span>
+                    }
+                </td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.PlataId">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.PlataId">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.PlataId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

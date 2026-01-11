@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Cazare_camin.Mobile.ViewModels"
+             x:Class="Cazare_camin.Mobile.Views.CamerePage"
+             Title="Camere">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+" Command="{Binding AddCameraCommand}"/>
+    </ContentPage.ToolbarItems>
+
+    <RefreshView IsRefreshing="{Binding IsBusy}" Command="{Binding LoadCamereCommand}">
+        <CollectionView ItemsSource="{Binding Camere}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Șterge" BackgroundColor="Red"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CamereViewModel}}, Path=DeleteCameraCommand}"
+                                           CommandParameter="{Binding}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        
+                        <Frame Margin="10,5" Padding="15" CornerRadius="10" BorderColor="#E0E0E0">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CamereViewModel}}, Path=GoToDetailCommand}"
+                                    CommandParameter="{Binding}"/>
+                            </Frame.GestureRecognizers>
+                            
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding NumarCamera, StringFormat='Camera {0}'}" FontSize="18" FontAttributes="Bold"/>
+                                    <Label Text="{Binding NumeCamin}" FontSize="14" TextColor="Gray"/>
+                                    <HorizontalStackLayout Spacing="15">
+                                        <Label Text="{Binding Etaj, StringFormat='Etaj {0}'}" FontSize="12" TextColor="#888"/>
+                                        <Label Text="{Binding Capacitate, StringFormat='Capacitate: {0}'}" FontSize="12" TextColor="#888"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="›" FontSize="24" TextColor="Gray" VerticalOptions="Center"/>
+                            </Grid>
+                        </Frame>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </RefreshView>
+</ContentPage>

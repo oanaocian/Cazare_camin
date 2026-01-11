@@ -1,0 +1,72 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold">Sistem de cazare în cămin</h1>
+    <p class="lead mt-3">
+        Aplicație web pentru gestionarea studenților, camerelor și alocărilor în căminele studențești.
+    </p>
+</div>
+
+<hr class="my-5" />
+
+<div class="row text-center">
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Studenți</h5>
+                <p class="card-text">
+                    Administrarea informațiilor despre studenți: facultate, an de studiu, date de contact.
+                </p>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-page="/Studenti/Index" class="btn btn-primary">Vezi studenți</a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Cămine & Camere</h5>
+                <p class="card-text">
+                    Gestionarea căminelor, camerelor și capacității de cazare.
+                </p>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-page="/Camine/Index" class="btn btn-primary">Vezi cămine</a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Aplicări & Alocări</h5>
+                <p class="card-text">
+                    Procesarea cererilor de cazare și alocarea studenților în camere.
+                </p>
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <a asp-page="/Aplicari/Index" class="btn btn-primary">Aplicări</a>
+                }
+                else
+                {
+                    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary">
+                        Autentificare
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr class="my-5" />
+
